@@ -1,0 +1,50 @@
+Step 1: Set Up Hardware
+✅ Connect RC522 RFID Reader to Arduino Uno
+✅ Power up the Arduino Uno with a USB cable
+✅ Ensure RFID tags (cards/bands) are available for testing
+
+Step 2: Upload Arduino Code
+1️⃣ Open Arduino IDE
+2️⃣ Install MFRC522 library (Sketch > Include Library > Manage Libraries > Search MFRC522)
+3️⃣ Upload the Arduino sketch that reads RFID and sends data via Serial (USB)
+4️⃣ Open Serial Monitor (Ctrl + Shift + M) to check if the RFID scans are detected
+
+Step 3: Set Up Backend (Python & MySQL)
+1️⃣ Start XAMPP and enable MySQL
+2️⃣ Create a database rfid_tracking in phpMyAdmin
+3️⃣ Create a table rfid_logs with columns:
+
+id (INT AUTO_INCREMENT PRIMARY KEY)
+user_name (VARCHAR)
+rfid_tag (VARCHAR)
+timestamp (TIMESTAMP DEFAULT CURRENT_TIMESTAMP)
+4️⃣ Install Python dependencies:
+sh
+Copy
+Edit
+pip install flask flask-socketio mysql-connector-python pyserial
+5️⃣ Run Python script (app.py) to store scanned RFID data in MySQL:
+
+sh
+Copy
+Edit
+python app.py
+Step 4: Run the Web Interface
+1️⃣ Open a browser and go to:
+
+cpp
+Copy
+Edit
+http://127.0.0.1:5000/
+2️⃣ Scan an RFID tag – the webpage updates instantly with new data!
+
+Step 5: Enable Remote Access with Ngrok
+1️⃣ Download & install Ngrok (Download here)
+2️⃣ Start Ngrok:
+
+sh
+Copy
+Edit
+ngrok http 5000
+3️⃣ Copy the public URL (e.g., https://abc123.ngrok.io)
+4️⃣ Share this link with others to view real-time RFID logs from anywhere! 🎉
